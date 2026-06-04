@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioPredict AI - Next-Gen Diagnostics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c-violet: #8b5cf6;
+            --c-fuchsia: #d946ef;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #cbd5e1; /* slate-300 */
+            overflow: hidden;
+        }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+
+        .aurora-background { position: relative; overflow: hidden; }
+        .aurora-background::before, .aurora-background::after {
+            content: ''; position: absolute; z-index: -1;
+            width: 50vw; height: 50vw; border-radius: 50%;
+            filter: blur(120px); opacity: 0.2;
+            animation: aurora-flow 20s linear infinite;
+        }
+        .aurora-background::before { top: -20%; left: -10%; background: var(--c-violet); }
+        .aurora-background::after { bottom: -20%; right: -10%; background: var(--c-fuchsia); animation-delay: 5s; }
+        @keyframes aurora-flow {
+            0%, 100% { transform: translateX(20%) translateY(-20%) scale(1); }
+            50% { transform: translateX(-20%) translateY(20%) scale(1.2); }
+        }
+
+        .form-group { @apply relative pt-4; }
+        .form-input {
+            @apply peer w-full bg-transparent border-0 border-b-2 border-slate-600 placeholder-transparent
+                   transition-colors duration-300
+                   focus:outline-none focus:ring-0 focus:border-violet-500;
+
+            /* This line ensures the text is LIGHT and readable */
+            color: #1e293b;
+
+            @apply caret-violet-400;
+        }
+        .form-label {
+            @apply absolute left-0 -top-0 text-slate-400 text-base transition-all duration-300
+                   peer-placeholder-shown:text-base peer-placeholder-shown:top-6
+                   peer-focus:-top-0 peer-focus:text-violet-400 peer-focus:text-sm
+                   peer-[&:not(:placeholder-shown)]:-top-0 peer-[&:not(:placeholder-shown)]:text-sm;
+        }
+        select.form-input { @apply bg-slate-900 rounded-t-md; }
+        select.form-input option { @apply bg-slate-800 text-slate-200; }
+        .tooltip-trigger {
+            @apply absolute right-0 top-6 w-5 h-5 flex items-center justify-center bg-slate-700 text-slate-300 text-xs font-bold rounded-full cursor-pointer transition-all hover:bg-violet-600 hover:text-white;
+        }
+        .tooltip-content {
+            @apply hidden absolute z-10 bottom-full mb-2 w-full text-xs text-slate-200 p-2 bg-slate-800 rounded-md border border-slate-700 shadow-lg;
+        }
+        .btn-predict {
+            @apply w-full flex items-center justify-center py-3 px-4 mt-8
+                   border border-transparent rounded-xl shadow-lg text-base font-medium text-white
+                   bg-gradient-to-r from-violet-600 to-fuchsia-600
+                   transition-all duration-300 ease-in-out
+                   transform hover:-translate-y-1 hover:shadow-2xl hover:shadow-violet-500/40
+                   focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-fuchsia-500;
+        }
+
+        @keyframes rotate-gradient { 0% {--gradient-angle: 0deg;} 100% {--gradient-angle: 360deg;} }
+        .gradient-border-wrap {
+            --gradient-angle: 0deg;
+            padding: 3px;
+            border-radius: 1.25rem;
+            background: conic-gradient(from var(--gradient-angle), var(--tw-gradient-stops));
+            animation: rotate-gradient 5s linear infinite;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+    </style>
+</head>
+<body class="aurora-background flex items-center justify-center min-h-screen p-4">
+
+    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+        <div class="text-center lg:text-left">
+            <h1 class="fade-in text-5xl lg:text-6xl font-bold bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+                CardioPredict AI
+            </h1>
+            <p class="fade-in stagger-1 mt-4 text-lg text-slate-400 max-w-lg mx-auto lg:mx-0">
+                Leverage the power of machine learning to gain immediate insights into cardiovascular health. Our advanced model analyzes key metrics for a precise, data-driven risk assessment.
+            </p>
+            <div class="fade-in stagger-2 mt-8 flex items-center justify-center lg:justify-start gap-4 p-4 border border-slate-800 bg-slate-900/50 rounded-lg">
+                <svg class="w-10 h-10 text-violet-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <p class="text-sm text-slate-400">Powered by a Random Forest model with high predictive accuracy.</p>
+            </div>
+        </div>
+
+        <div class="fade-in stagger-3 w-full bg-slate-800/30 backdrop-blur-2xl p-8 rounded-2xl border border-slate-700/50 shadow-2xl">
+            <h2 class="text-2xl font-bold text-slate-100 text-center mb-6">Enter Patient Vitals</h2>
+            <form id="prediction-form" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                <div class="form-group"><input type="number" id="age" name="age" class="form-input" min="1" max="120" placeholder=" " required><label for="age" class="form-label">Age</label></div>
+                <div class="form-group"><select id="sex" name="sex" class="form-input" required><option value="1">Male</option><option value="0">Female</option></select><label for="sex" class="form-label">Sex</label></div>
+                <div class="form-group"><select id="cp" name="cp" class="form-input" required><option value="asymptomatic">Asymptomatic</option><option value="atypical angina">Atypical Angina</option><option value="non-anginal">Non-anginal</option><option value="typical angina">Typical Angina</option></select><label for="cp" class="form-label">Chest Pain Type</label></div>
+                <div class="form-group"><input type="number" id="trestbps" name="trestbps" class="form-input" min="50" max="300" placeholder=" " required><label for="trestbps" class="form-label">Resting BP (mm Hg)</label></div>
+                <div class="form-group"><input type="number" id="chol" name="chol" class="form-input" min="50" max="600" placeholder=" " required><label for="chol" class="form-label">Cholesterol (mg/dl)</label></div>
+                <div class="form-group"><input type="number" id="thalch" name="thalch" class="form-input" min="30" max="250" placeholder=" " required><label for="thalch" class="form-label">Max Heart Rate</label></div>
+                <div class="form-group sm:col-span-2"><input type="number" step="0.1" id="oldpeak" name="oldpeak" class="form-input" min="0" max="10" placeholder=" " required><label for="oldpeak" class="form-label">ST Depression (oldpeak)</label><span class="tooltip-trigger" data-tooltip="oldpeak-tooltip">?</span><div id="oldpeak-tooltip" class="tooltip-content">An ECG metric for stress-induced ischemia. A value of 0 is normal.</div></div>
+                <div class="form-group"><select id="fbs" name="fbs" class="form-input" required><option value="False" selected>False</option><option value="True">True</option></select><label for="fbs" class="form-label">Fasting Blood Sugar > 120</label></div>
+                <div class="form-group"><select id="exang" name="exang" class="form-input" required><option value="False" selected>No</option><option value="True">Yes</option></select><label for="exang" class="form-label">Exercise Induced Angina</label></div>
+                <!-- Hidden fields for restecg: Since only 'normal' is available in the simple form, we hardcode it. -->
+                <input type="hidden" id="restecg" name="restecg" value="normal">
+                <div class="sm:col-span-2"><button type="submit" class="btn-predict">Analyze Risk</button></div>
+            </form>
+        </div>
+    </main>
+
+    <div id="result-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md h-full w-full flex items-center justify-center hidden p-4">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tooltipTriggers = document.querySelectorAll('.tooltip-trigger');
+            tooltipTriggers.forEach(trigger => {
+                const tooltipId = trigger.getAttribute('data-tooltip');
+                const tooltipContent = document.getElementById(tooltipId);
+                trigger.addEventListener('mouseenter', () => tooltipContent.classList.remove('hidden'));
+                trigger.addEventListener('mouseleave', () => tooltipContent.classList.add('hidden'));
+            });
+
+            const form = document.getElementById('prediction-form');
+            const modalContainer = document.getElementById('result-modal');
+            const predictButton = document.querySelector('.btn-predict');
+            const buttonInitialHTML = predictButton.innerHTML;
+
+            form.addEventListener('submit', async function(event) {
+                event.preventDefault();
+                predictButton.innerHTML = `<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>`;
+                predictButton.disabled = true;
+
+                const formData = {};
+                // Note: We use String(value) for all to ensure the POST request works cleanly,
+                // and the Python backend handles the type conversion (which it does correctly via `pd.DataFrame([data])`).
+                new FormData(form).forEach((value, key) => formData[key] = String(value));
+
+                // --- UPDATED LOGIC TO CONNECT TO FLASK API ---
+                try {
+                    const response = await fetch('http://127.0.0.1:5000/predict', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    if (!response.ok) {
+                        // If the server responded with an error status (e.g., 404 or 500)
+                        throw new Error(`Server responded with error status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+
+                    // The prediction value is inside result.prediction (0 or 1)
+                    displayResult(result.prediction);
+
+                } catch (error) {
+                    console.error("Prediction Fetch Error:", error);
+                    // -1 triggers the 'Prediction Error' modal
+                    displayResult(-1);
+                } finally {
+                    predictButton.innerHTML = buttonInitialHTML;
+                    predictButton.disabled = false;
+                }
+                // --- END OF UPDATED LOGIC ---
+            });
+
+            function displayResult(prediction) {
+                let title, message, iconHTML, gradientClass;
+
+                if (prediction === 1) {
+                    title = 'High Risk Detected';
+                    message = 'Our model predicts a <strong>high probability</strong> of heart disease. This is a preliminary analysis and not a medical diagnosis. Please consult a healthcare professional.';
+                    iconHTML = `<svg class="w-10 h-10 text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126z" /></svg>`;
+                    gradientClass = 'from-red-500 via-red-800 to-slate-900';
+                } else if (prediction === 0) {
+                    title = 'Low Risk Detected';
+                    message = 'Our model predicts a <strong>low probability</strong> of heart disease. We recommend regular check-ups with a professional for continued health monitoring.';
+                    iconHTML = `<svg class="w-10 h-10 text-green-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`;
+                    gradientClass = 'from-green-500 via-green-800 to-slate-900';
+                } else {
+                    title = 'Prediction Error';
+                    message = 'Could not connect to the prediction service. Please ensure the backend is running and that your input values are correct.';
+                    iconHTML = `<svg class="w-10 h-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m1.5-3.75l-3 3m0 0l-3-3m3 3V15m0-9.75a5.25 5.25 0 00-10.5 0 5.25 5.25 0 0010.5 0zM19.5 12a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z" /></svg>`;
+                    gradientClass = 'from-violet-500 via-fuchsia-800 to-slate-900';
+                }
+
+                const modalHTML = `
+                    <div class="gradient-border-wrap w-full max-w-md ${gradientClass}">
+                        <div class="bg-slate-900 text-center p-8 rounded-2xl">
+                            <div class="mx-auto flex items-center justify-center h-20 w-20 rounded-full bg-slate-800/50 border border-slate-700">${iconHTML}</div>
+                            <h3 class="text-3xl font-bold text-slate-100 mt-6">${title}</h3>
+                            <p class="mt-4 text-base text-slate-400">${message}</p>
+                            <button id="close-modal" class="mt-8 w-full py-3 px-4 rounded-lg text-white font-semibold bg-slate-700 hover:bg-slate-600 transition-colors">Acknowledge & Close</button>
+                        </div>
+                    </div>`;
+
+                modalContainer.innerHTML = modalHTML;
+                modalContainer.classList.remove('hidden');
+                document.getElementById('close-modal').addEventListener('click', () => modalContainer.classList.add('hidden'));
+            }
+        });
+    </script>
+</body>
+</html>
